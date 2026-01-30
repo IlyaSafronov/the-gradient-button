@@ -1,0 +1,38 @@
+@property --button-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: black;
+}
+
+.gradient-button {
+  padding: .5lh 4ch;
+  border-radius: 100vw;
+  border: 5px solid transparent;
+  transition: --button-fill 2s;
+  background: 
+          conic-gradient(var(--button-fill)) padding-box,
+          radial-gradient(circle at 10% 10%, pink, transparent) border-box,
+          radial-gradient(circle at 50% 50%, blue, transparent) border-box,
+          radial-gradient(circle at 70% 70%, yellow, transparent) border-box,
+          radial-gradient(circle at 30% 70%, orange, transparent) border-box;
+}
+
+.gradient-button:hover,
+.gradient-button:focus-visible {
+  --button-fill: transparent;
+}
+
+html {
+  font-family: system-ui;
+  color-scheme: dark;
+  font-size: 2rem;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vb;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center;
+  gap: 1rem;
+}
