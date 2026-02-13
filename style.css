@@ -76,8 +76,42 @@
   background-repeat: no-repeat;
 }
 
+@keyframes gradient-movement {
+  30% {
+    --rg-1-x: 70%;
+    --rg-1-y: 20%;
+  }
+  40% {
+    --rg-2-x: 120%;
+    --rg-2-y: 50%;
+  }
+  45% {
+    --rg-4-x: -10%;
+    --rg-4-y: 10%;
+  }
+  50% {
+    --rg-3-x: 50%;
+    --rg-3-y: 50%;
+  }
+  70% {
+    --rg-1-x: -10%;
+    --rg-2-y: -20%;
+  }
+}
+
 .gradient-button:hover,
 .gradient-button:focus-visible {
+  --button-fill-stop: 100%;
+  --button-fill: var(--button-fill-hover, black);
+}
+
+.gradient-button.bordered {
+  --button-fill-stop: 100%;
+  --button-fill: black;
+}
+
+.gradient-button.bordered:is(:hover, :focus-visible) {
+  --button-fill-stop: 0%;
   --button-fill: transparent;
 }
 
@@ -94,4 +128,8 @@ body {
   grid-template-columns: auto auto;
   place-content: center;
   gap: 1rem;
+}
+
+button {
+  font: inherit;
 }
